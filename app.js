@@ -295,7 +295,26 @@ if (typeof THREE !== "undefined") {
     fitRenderer();
     window.addEventListener("resize", fitRenderer);
 
-    const geometry = new THREE.TorusKnotGeometry(1.35, 0.42, 128, 24);
+    const heartShape = new THREE.Shape();
+    heartShape.moveTo(0, 0.35);
+    heartShape.bezierCurveTo(0, 0.35, -0.1, 0.85, -0.65, 0.85);
+    heartShape.bezierCurveTo(-1.35, 0.85, -1.35, 0.0, -1.35, 0.0);
+    heartShape.bezierCurveTo(-1.35, -0.45, -0.85, -0.95, 0, -1.4);
+    heartShape.bezierCurveTo(0.85, -0.95, 1.35, -0.45, 1.35, 0.0);
+    heartShape.bezierCurveTo(1.35, 0.0, 1.35, 0.85, 0.65, 0.85);
+    heartShape.bezierCurveTo(0.1, 0.85, 0, 0.35, 0, 0.35);
+
+    const geometry = new THREE.ExtrudeGeometry(heartShape, {
+      depth: 0.45,
+      bevelEnabled: true,
+      bevelSegments: 8,
+      steps: 1,
+      bevelSize: 0.25,
+      bevelThickness: 0.28,
+      curveSegments: 32
+    });
+    geometry.center();
+
     const material = new THREE.MeshPhysicalMaterial({
       color: 0xe9d5ff,
       metalness: 1,
@@ -326,8 +345,8 @@ if (typeof THREE !== "undefined") {
     stepOrb = (dt, now) => {
       const step = (baseRotSpeed + audioBoost * 0.02) * dt;
       knot.rotation.y += step;
-      knot.rotation.x += step * 0.6;
-      const scale = 1 + audioBoost * 0.18;
+      knot.rotation.x = Math.sin(now * 0.001) * 0.15;
+      const scale = 1.05 + audioBoost * 0.18;
       knot.scale.set(scale, scale, scale);
       keyLight.position.x = Math.sin(now * 0.0003) * 5;
       renderer.render(scene, camera);
