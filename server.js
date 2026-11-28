@@ -84,9 +84,9 @@ const server = http.createServer(async (req, res) => {
       res.end(JSON.stringify({ error: "Unauthorized" }));
       return;
     }
-    const rel = pathname === "/journal" || pathname === "/journal/" ? "journal/index.html" : pathname.replace(/^\/+/, "");
+    const rel = pathname === "/journal" || pathname === "/journal/" ? "private_journal/index.html" : "private_journal/" + pathname.replace(/^\/journal\//, "");
     const resolved = path.resolve(ROOT, rel);
-    if (!resolved.startsWith(path.join(ROOT, "journal"))) {
+    if (!resolved.startsWith(path.join(ROOT, "private_journal"))) {
       res.statusCode = 403;
       res.end("Forbidden");
       return;

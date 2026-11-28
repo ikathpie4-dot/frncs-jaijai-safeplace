@@ -1,8 +1,12 @@
 {
+  "functions": {
+    "api/gate.js": {
+      "includeFiles": "private_journal/**"
+    }
+  },
   "rewrites": [
     { "source": "/journal", "destination": "/api/gate?asset=index.html" },
     { "source": "/journal/", "destination": "/api/gate?asset=index.html" },
     { "source": "/journal/:path*", "destination": "/api/gate?asset=:path*" }
   ]
 }
-

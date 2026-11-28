@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { getAuthenticatedSession } = require("./_auth");
 
-const JOURNAL_ROOT = path.join(__dirname, "..", "journal");
+const JOURNAL_ROOT = path.join(__dirname, "..", "private_journal");
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
