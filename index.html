@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+  <div class="stage-vignette"></div>
+
+  <div class="enter-overlay" id="enter-overlay" aria-hidden="true">
+    <div class="enter-card">
+      <span class="enter-eyebrow"><span class="dot"></span> <span id="enter-title">SAFE SPACE</span></span>
+      <span class="enter-hint">click anywhere to enter</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <span class="eyebrow"><span class="dot"></span> <span id="eyebrow-text">Loving Each Other Forever.</span></span>
+      <h1 id="hero-title">SAFE SPACE</h1>
+      <p id="couple-subtitle">loading…</p>
+    </header>
+
+    <div class="stage-shell">
+      <div class="stage">
+        <div class="core-canvas-wrap">
+          <canvas id="orb-canvas"></canvas>
+        </div>
+
+        <div class="cards-row">
+          <div class="card" id="card-1" data-tilt>
+            <div class="card-top">
+              <div class="avatar-ring">
+                <img id="avatar-1" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Profile 1 avatar" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
+                <div class="status-dot offline" id="status-dot-1"></div>
+              </div>
+              <div class="who">
+                <div class="name-row">
+                  <div class="name" id="name-1">—</div>
+                  <span class="server-tag" id="server-tag-1" hidden></span>
+                </div>
+                <div class="status-label" id="status-label-1">connecting…</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="activity">
+              <div class="label">Activity</div>
+              <div class="body" id="activity-1"><span class="muted">reading presence…</span></div>
+            </div>
+          </div>
+
+          <div class="card" id="card-2" data-tilt>
+            <div class="card-top">
+              <div class="avatar-ring">
+                <img id="avatar-2" src="https://cdn.discordapp.com/embed/avatars/1.png" alt="Profile 2 avatar" onerror="this.src='https://cdn.discordapp.com/embed/avatars/1.png'">
+                <div class="status-dot offline" id="status-dot-2"></div>
+              </div>
+              <div class="who">
+                <div class="name-row">
+                  <div class="name" id="name-2">—</div>
+                  <span class="server-tag" id="server-tag-2" hidden></span>
+                </div>
+                <div class="status-label" id="status-label-2">connecting…</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="activity">
+              <div class="label">Activity</div>
+              <div class="body" id="activity-2"><span class="muted">reading presence…</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="core">
+          <div class="player">
+            <div class="player-head">
+              <span class="label">Now Playing</span>
+              <label class="audio-upload-btn" for="audio-file-input">Load MP3</label>
+              <input type="file" id="audio-file-input" accept="audio/*" hidden>
+            </div>
+
+            <div class="spotify-meta" id="spotify-meta">
+              <img id="spotify-art" src="" alt="Album cover">
+              <div class="spotify-meta-text">
+                <div class="spotify-meta-title" id="spotify-title">—</div>
+                <div class="spotify-meta-artist" id="spotify-artist">—</div>
+              </div>
+            </div>
+
+            <div class="spotify-embed-wrap" id="spotify-embed-wrap"></div>
+
+            <div class="viz" id="viz"></div>
+
+            <div class="lyrics-panel" id="lyrics-panel">
+              <div class="lyrics-inner" id="lyrics-inner">
+                <div class="lyrics-status">loading…</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud" id="hud-1">
+            <img id="hud-art-1" src="" alt="Spotify art">
+            <div class="hud-info">
+              <div class="hud-label">Discord Now Playing — P1</div>
+              <div class="hud-track" id="hud-track-1">—</div>
+              <div class="hud-artist" id="hud-artist-1">—</div>
+              <div class="hud-bar"><div class="hud-bar-fill" id="hud-bar-1"></div></div>
+            </div>
+          </div>
+
+          <div class="hud" id="hud-2">
+            <img id="hud-art-2" src="" alt="Spotify art">
+            <div class="hud-info">
+              <div class="hud-label">Discord Now Playing — P2</div>
+              <div class="hud-track" id="hud-track-2">—</div>
+              <div class="hud-artist" id="hud-artist-2">—</div>
+              <div class="hud-bar"><div class="hud-bar-fill" id="hud-bar-2"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer id="site-footer">Safe Space</footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
