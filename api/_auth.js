@@ -68,7 +68,9 @@ function verifyToken(token) {
 
 function isHttpsRequest(req) {
   const proto = req.headers && req.headers["x-forwarded-proto"];
-  return proto === "https" || process.env.NODE_ENV === "production";
+  const host = (req.headers && req.headers.host) || "";
+  if (host.startsWith("127.0.0.1") || host.startsWith("localhost")) return false;
+  return proto === "https" || Boolean(req.socket && req.socket.encrypted);
 }
 
 function serializeCookie(name, value, maxAgeSec, req) {

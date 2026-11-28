@@ -62,7 +62,7 @@ function escapeHtml(s) {
 function makeCoverSvgDataUrl(title, artist) {
   const safeTitle = escapeHtml((title || "Our Song").slice(0, 22));
   const safeArtist = escapeHtml((artist || "Our Little Universe").slice(0, 28));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><rect width="100%" height="100%" fill="#140e1c"/><rect x="14" y="14" width="212" height="212" fill="none" stroke="#b89bd8" stroke-opacity="0.35"/><text x="120" y="108" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#f2ebe1">${safeTitle}</text><text x="120" y="142" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#b7a7c6">${safeArtist}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><rect width="100%" height="100%" fill="#35213F"/><rect x="14" y="14" width="212" height="212" fill="none" stroke="#C7A9DF" stroke-opacity="0.45"/><text x="120" y="108" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#FAF5FC">${safeTitle}</text><text x="120" y="142" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#C7A9DF">${safeArtist}</text></svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 

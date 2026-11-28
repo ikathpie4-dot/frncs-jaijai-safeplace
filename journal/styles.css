@@ -1,15 +1,15 @@
 :root {
-  --aubergine: #291B2C;
-  --lavender: #B9A0C9;
-  --rose: #D9AEBB;
-  --ivory: #F5EFE6;
-  --plum-ink: #593D59;
-  --beige: #E7DCCB;
+  --aubergine: #35213F;
+  --lavender: #9670B5;
+  --rose: #C7A9DF;
+  --ivory: #FAF5FC;
+  --plum-ink: #493451;
+  --beige: #E9DDF2;
 
-  --line: rgba(89, 61, 89, 0.18);
-  --line-strong: rgba(41, 27, 44, 0.34);
-  --paper-white: #FAF6F0;
-  --tape: rgba(231, 220, 203, 0.78);
+  --line: #E0D2E9;
+  --line-strong: #C7A9DF;
+  --paper-white: #FDF9FF;
+  --tape: rgba(199, 169, 223, 0.48);
 }
 
 * {
@@ -18,15 +18,45 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
+  scrollbar-color: #C7A9DF #FAF5FC;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF5FC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7A9DF;
+  border-radius: 999px;
+  border: 2px solid #FAF5FC;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9670B5;
+}
+
+:focus-visible {
+  outline: 2px solid #9670B5;
+  outline-offset: 2px;
 }
 
 body {
   background-color: var(--ivory);
   background-image:
-    radial-gradient(ellipse at 18% 12%, rgba(217, 174, 187, 0.14), transparent 48%),
-    radial-gradient(ellipse at 85% 78%, rgba(185, 160, 201, 0.16), transparent 52%);
+    radial-gradient(ellipse at 18% 12%, rgba(199, 169, 223, 0.26), transparent 50%),
+    radial-gradient(ellipse at 85% 78%, rgba(150, 112, 181, 0.16), transparent 54%);
   color: var(--plum-ink);
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.65;
@@ -148,7 +178,7 @@ em {
   justify-content: space-between;
   gap: 20px;
   padding: 16px 6vw;
-  background: rgba(245, 239, 230, 0.92);
+  background: rgba(250, 245, 252, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
@@ -957,6 +987,7 @@ em {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .field-wide {
@@ -974,6 +1005,9 @@ em {
 
 .field input,
 .field textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: var(--paper-white);
   border: 1px solid var(--line-strong);
   color: var(--aubergine);
@@ -2224,9 +2258,9 @@ em {
 
 .envelope-flap {
   height: 120px;
-  background: linear-gradient(180deg, #dfd2be 0%, var(--beige) 100%);
+  background: linear-gradient(180deg, #DCCBE9 0%, var(--beige) 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  border-bottom: 1px solid rgba(89, 61, 89, 0.16);
+  border-bottom: 1px solid var(--line-strong);
   transform-origin: top center;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -2274,7 +2308,7 @@ em {
 
 .wax-seal:hover {
   transform: scale(1.06);
-  background: #cfa0ae;
+  background: #B893D6;
 }
 
 .envelope.opened {

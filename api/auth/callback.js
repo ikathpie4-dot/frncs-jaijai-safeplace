@@ -25,9 +25,9 @@ module.exports = async function handler(req, res) {
   const cookies = parseCookies(req);
   const savedState = verifyToken(cookies[STATE_COOKIE]);
   if (!code || !state || !savedState || savedState.state !== state) {
-    res.statusCode = 403;
-    res.setHeader("Content-Type", "application/json");
-    res.end(JSON.stringify({ error: "Invalid or expired OAuth state." }));
+    res.statusCode = 302;
+    res.setHeader("Location", "/?auth_error=state");
+    res.end();
     return;
   }
 
