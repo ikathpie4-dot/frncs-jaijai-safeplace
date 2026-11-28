@@ -316,9 +316,11 @@ if (typeof THREE !== "undefined") {
     geometry.center();
 
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0xe9d5ff,
-      metalness: 1,
-      roughness: 0.22,
+      color: 0xc9a6ff,
+      emissive: 0x4d267a,
+      emissiveIntensity: 0.45,
+      metalness: 0.55,
+      roughness: 0.2,
       clearcoat: 1,
       clearcoatRoughness: 0.1,
       reflectivity: 1
@@ -326,19 +328,19 @@ if (typeof THREE !== "undefined") {
     const knot = new THREE.Mesh(geometry, material);
     scene.add(knot);
 
-    const keyLight = new THREE.PointLight(0xd8b4fe, 3.4, 22);
+    const keyLight = new THREE.PointLight(0xf5ecff, 3.2, 24);
     keyLight.position.set(4, 4, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0x9333ea, 3.2, 22);
+    const rimLight = new THREE.PointLight(0xa855f7, 3.6, 24);
     rimLight.position.set(-5, -3, -4);
     scene.add(rimLight);
 
-    const fillLight = new THREE.PointLight(0xc084fc, 1.8, 20);
+    const fillLight = new THREE.PointLight(0xd8b4fe, 2.2, 22);
     fillLight.position.set(-3, 3, 4);
     scene.add(fillLight);
 
-    scene.add(new THREE.AmbientLight(0x24103a));
+    scene.add(new THREE.AmbientLight(0x4d267a, 1.2));
 
     const baseRotSpeed = reducedMotion ? 0.001 : 0.004;
 
