@@ -2961,8 +2961,10 @@ html {
   }
 
   .editorial-frame {
+    width: 100%;
+    max-width: 100%;
     transform: none;
-    box-shadow: 0 10px 24px rgba(41, 27, 44, 0.1);
+    box-shadow: 0 10px 24px rgba(53, 33, 63, 0.1);
   }
 
   .journal-spread {
@@ -3025,20 +3027,25 @@ html {
     flex-direction: column;
   }
 
-  /* Slim mobile compact player above bottom nav */
+  /* Slim single-row mobile compact player above bottom nav */
   .compact-player {
-    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
-    padding: 8px 4vw;
-    grid-template-columns: 1fr auto;
-    gap: 10px;
+    bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+    padding: 7px 3.5vw;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+  }
+
+  .cp-left img {
+    width: 34px;
+    height: 34px;
   }
 
   .cp-controls {
-    grid-column: 1 / -1;
+    grid-column: auto;
     flex-direction: row;
-    justify-content: space-between;
   }
 
+  .cp-progress-wrap,
   .cp-vol-wrap {
     display: none;
   }
