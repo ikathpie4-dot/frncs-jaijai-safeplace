@@ -1565,7 +1565,11 @@ function updateActiveLyric(t) {
   if (idx >= 0 && lyricLineEls[idx]) {
     const el = lyricLineEls[idx];
     el.classList.add("active");
-    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const panel = document.getElementById("lyrics-panel");
+    if (panel) {
+      const top = el.offsetTop - panel.offsetTop - panel.clientHeight / 2 + el.clientHeight / 2;
+      panel.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
   }
 }
 
