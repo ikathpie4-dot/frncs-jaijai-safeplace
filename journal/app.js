@@ -93,13 +93,19 @@ function readAndOptimizeImage(file, maxDim = 1400) {
 async function cloudSave(key, value) {
   if (!window.location.protocol.startsWith("http")) return;
   try {
-    await fetch("/api/journal/data", {
+    const res = await fetch("/api/journal/data", {
       method: "POST",
       credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ key, value })
     });
-  } catch (e) { /* ignore offline/network errors */ }
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      showToast(err.error || "Could not sync to cloud.", true);
+    }
+  } catch (e) {
+    showToast("Network error while syncing.", true);
+  }
 }
 
 function escapeHtml(s) {
@@ -3237,13 +3243,21 @@ mountAudioPlayer();
   refreshAllUI();
 })();
 
-/* ---------------- HYDRATE SHARED CLOUD DATA ON LOAD ---------------- */
+/* ---------------- HYDRATE SHARED CLOUD DATA ON LOAD & AUTO-SYNC ---------------- */
 (function initCloudHydration() {
   if (!window.location.protocol.startsWith("http")) return;
-  fetch("/api/journal/data", { credentials: "same-origin" })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
+  let lastSnapshot = "";
+
+  async function pullCloudData() {
+    try {
+      const r = await fetch("/api/journal/data", { credentials: "same-origin", cache: "no-store" });
+      if (!r.ok) return;
+      const data = await r.json();
       if (!data || typeof data !== "object") return;
+      const snap = JSON.stringify(data);
+      if (snap === lastSnapshot) return;
+      lastSnapshot = snap;
+
       if (data.hero_photo) {
         try { localStorage.setItem("universe_hero_photo_v1", data.hero_photo); } catch {}
         const img = document.getElementById("hero-photo-img");
@@ -3294,8 +3308,12 @@ mountAudioPlayer();
       if (Array.isArray(data.entries) && typeof window.hydrateJournalEntries === "function") {
         window.hydrateJournalEntries(data.entries);
       }
-    })
-    .catch(() => {});
+    } catch (e) { /* ignore */ }
+  }
+
+  pullCloudData();
+  setInterval(() => { if (!document.hidden) pullCloudData(); }, 8000);
+  window.addEventListener("focus", pullCloudData);
 })();
 
 /* ---------------- 08. NAVIGATION & SECTION PAGE TRANSITIONS ---------------- */
