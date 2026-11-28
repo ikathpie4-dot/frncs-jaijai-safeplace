@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFE SPACE — A little place that belongs to us.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23291B2C'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia, serif' font-size='30' fill='%23D9AEBB'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="enter-overlay" id="enter-overlay" aria-hidden="true">
+    <div class="enter-inner">
+      <p class="enter-kicker" id="enter-kicker">VOLUME I · PRIVATE DIARY</p>
+      <h2 class="enter-title" id="enter-title">SAFE SPACE</h2>
+      <p class="enter-subtitle">A little place that belongs to us.</p>
+      <span class="enter-hint">click anywhere to open</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a href="#home" class="brand-wrap" id="brand-title">
+      <span class="brand">SAFE SPACE</span>
+      <span class="brand-sub">A little place that belongs to us.</span>
+    </a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="#home" data-nav="home" class="active">Home</a>
+      <a href="#memories" data-nav="memories">Our Memories</a>
+      <a href="#letters" data-nav="letters">Letters</a>
+      <a href="#music" data-nav="music">Our Soundtrack</a>
+      <a href="#story" data-nav="story">Our Story</a>
+      <a href="#little-things" data-nav="little-things">Little Things</a>
+    </nav>
+    <div class="header-accounts" aria-label="Account controls">
+      <button type="button" class="account-chip account-trigger" id="open-account-btn" title="Account &amp; Personal Settings">
+        <img id="hdr-active-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="">
+        <span id="hdr-active-name">Profile 1</span>
+      </button>
+      <button type="button" class="btn-link" id="switch-account-btn" title="Switch or lock account">Switch</button>
+      <button type="button" class="btn-link" id="logout-btn" title="Log out of Safe Space" hidden>Logout</button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- 01. HOME — OUR LITTLE UNIVERSE -->
+    <section class="section hero" id="home">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker" id="eyebrow-text">For my favorite person.</p>
+          <h1 class="hero-title" id="hero-title">Our Little <em>Universe.</em></h1>
+          <p class="hero-lead">
+            A little place to keep all the moments that make us, us.
+          </p>
+          <p class="hero-pair" id="couple-subtitle">loading…</p>
+          <div class="hero-actions">
+            <a href="#story" class="btn-editorial" id="open-journal-btn">Open Our Journal</a>
+            <a href="#letters" class="btn-link" data-nav="letters">Leave a Note &rarr;</a>
+          </div>
+        </div>
+
+        <div class="hero-frame-wrap">
+          <figure class="editorial-frame" id="hero-photo-frame">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="frame-matte">
+              <img id="hero-photo-img" src="" alt="Our favorite photograph" hidden>
+              <div class="frame-placeholder" id="hero-photo-placeholder">
+                <span class="placeholder-mark">No. 01</span>
+                <p>Our Photograph</p>
+                <small>Place a favorite photo of us here</small>
+              </div>
+            </div>
+            <figcaption class="frame-caption">
+              <span class="handwritten" id="hero-photo-caption" title="Click to edit caption" style="cursor:pointer;">us, always.</span>
+              <label class="text-action" for="hero-photo-input">Choose / Replace Photo</label>
+              <input type="file" id="hero-photo-input" accept="image/*" hidden>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- C. Relationship Counter & D. Daily Message (Editorial Spread, not cards) -->
+      <div class="journal-spread">
+        <div class="counter-block">
+          <p class="spread-label">SINCE FEBRUARY 20, 2026</p>
+          <div class="counter-figure">
+            <span class="counter-number" id="days-count">—</span>
+            <span class="counter-unit" id="days-unit">days together</span>
+          </div>
+          <p class="counter-detail" id="counter-detail">Counting every quiet day since our beginning.</p>
+        </div>
+
+        <div class="daily-note-block">
+          <div class="daily-note-head">
+            <p class="spread-label">TODAY’S NOTE</p>
+            <button type="button" class="text-action" id="edit-daily-btn">Edit note</button>
+          </div>
+          <blockquote class="daily-quote" id="daily-message-text">
+            “Thank you for making ordinary days feel like something worth remembering.”
+          </blockquote>
+          <p class="daily-signoff" id="daily-message-author">— written for you</p>
+          <form class="daily-edit-form" id="daily-edit-form" hidden>
+            <textarea id="daily-message-input" rows="2" maxlength="240" placeholder="Write today's appreciation note…"></textarea>
+            <div class="daily-edit-actions">
+              <button type="button" class="btn-link" id="cancel-daily-btn">Cancel</button>
+              <button type="submit" class="btn-editorial">Save Note</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Live Presence & Listening Now -->
+      <div class="presence-strip" id="presence">
+        <div class="presence-col" id="card-1">
+          <div class="presence-head">
+            <div class="avatar-wrap">
+              <img id="avatar-1" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Profile 1 avatar" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
+              <span class="status-dot offline" id="status-dot-1"></span>
+            </div>
+            <div>
+              <div class="name-row">
+                <span class="person-name" id="name-1">—</span>
+                <span class="server-tag" id="server-tag-1" hidden></span>
+              </div>
+              <div class="person-status" id="status-label-1">connecting…</div>
+            </div>
+          </div>
+          <div class="person-activity" id="activity-1"><span class="muted">reading presence…</span></div>
+          <div class="hud" id="hud-1">
+            <img id="hud-art-1" src="" alt="Spotify art">
+            <div class="hud-info">
+              <div class="hud-label">Listening on Spotify</div>
+              <div class="hud-track" id="hud-track-1">—</div>
+              <div class="hud-artist" id="hud-artist-1">—</div>
+              <div class="hud-bar"><div class="hud-bar-fill" id="hud-bar-1"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="presence-col" id="card-2">
+          <div class="presence-head">
+            <div class="avatar-wrap">
+              <img id="avatar-2" src="https://cdn.discordapp.com/embed/avatars/1.png" alt="Profile 2 avatar" onerror="this.src='https://cdn.discordapp.com/embed/avatars/1.png'">
+              <span class="status-dot offline" id="status-dot-2"></span>
+            </div>
+            <div>
+              <div class="name-row">
+                <span class="person-name" id="name-2">—</span>
+                <span class="server-tag" id="server-tag-2" hidden></span>
+              </div>
+              <div class="person-status" id="status-label-2">connecting…</div>
+            </div>
+          </div>
+          <div class="person-activity" id="activity-2"><span class="muted">reading presence…</span></div>
+          <div class="hud" id="hud-2">
+            <img id="hud-art-2" src="" alt="Spotify art">
+            <div class="hud-info">
+              <div class="hud-label">Listening on Spotify</div>
+              <div class="hud-track" id="hud-track-2">—</div>
+              <div class="hud-artist" id="hud-artist-2">—</div>
+              <div class="hud-bar"><div class="hud-bar-fill" id="hud-bar-2"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. OUR STORY — RELATIONSHIP TIMELINE -->
+    <section class="section" id="story">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="chapter-label">02 — OUR STORY · RELATIONSHIP TIMELINE</p>
+          <h2>Pages of <em>our story</em></h2>
+          <p class="section-sub">Our anniversary is February 20, 2026. Add your real milestones, dates, and photographs here.</p>
+        </div>
+        <div class="soundtrack-head-actions">
+          <button type="button" class="btn-link" id="story-sort-btn">Oldest first</button>
+          <button type="button" class="btn-editorial" id="add-milestone-btn">+ Add Milestone</button>
+        </div>
+      </div>
+
+      <form class="inline-composer" id="story-form" hidden>
+        <input type="hidden" id="story-edit-id" value="">
+        <div class="composer-header">
+          <span class="spread-label" id="story-form-heading">NEW TIMELINE MILESTONE</span>
+        </div>
+        <div class="composer-grid">
+          <label class="field">
+            <span>Milestone Type</span>
+            <input type="text" id="story-type-input" list="milestone-types" placeholder="e.g. First date, Monthsary, Special trip" maxlength="40">
+            <datalist id="milestone-types">
+              <option value="First conversation"></option>
+              <option value="First meeting"></option>
+              <option value="First photograph together"></option>
+              <option value="First date"></option>
+              <option value="Monthsary"></option>
+              <option value="Anniversary"></option>
+              <option value="Special trip"></option>
+              <option value="Memorable experience"></option>
+              <option value="Future plan"></option>
+            </datalist>
+          </label>
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="story-date-input" required>
+          </label>
+          <label class="field">
+            <span>Title</span>
+            <input type="text" id="story-title-input" placeholder="Milestone title…" maxlength="90" required>
+          </label>
+          <label class="field">
+            <span>Location (optional)</span>
+            <input type="text" id="story-location-input" placeholder="Where were we?" maxlength="70">
+          </label>
+          <label class="field field-wide">
+            <span>Photograph (optional)</span>
+            <input type="file" id="story-photo-input" accept="image/*">
+          </label>
+          <label class="field field-wide">
+            <span>Description</span>
+            <textarea id="story-desc-input" rows="3" placeholder="Write the story of this milestone…" maxlength="1200" required></textarea>
+          </label>
+        </div>
+        <div class="composer-media-preview" id="story-photo-preview"></div>
+        <div class="composer-actions">
+          <button type="button" class="btn-link" id="cancel-story-btn">Cancel</button>
+          <button type="submit" class="btn-editorial">Save Milestone</button>
+        </div>
+      </form>
+
+      <div class="story-pages" id="story-timeline"></div>
+    </section>
+
+    <!-- 03. JOURNAL — OUR MEMORIES -->
+    <section class="section" id="memories">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="chapter-label">03 — JOURNAL · OUR MEMORIES</p>
+          <h2>Collected <em>Memories</em></h2>
+          <p class="section-sub">Film prints, handwritten notes, songs, and places we never want to forget.</p>
+        </div>
+        <button type="button" class="btn-editorial" id="add-memory-btn">+ New Entry</button>
+      </div>
+
+      <!-- Search, Album Filter & Chronological Sort -->
+      <div class="journal-toolbar">
+        <div class="journal-search-wrap">
+          <input type="search" id="journal-search" class="journal-search" placeholder="Search memories, places, songs…">
+        </div>
+        <div class="album-pills" id="album-pills" role="tablist" aria-label="Filter by album"></div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <button type="button" class="btn-link" id="add-album-btn">+ New Album</button>
+          <button type="button" class="btn-link" id="sort-toggle-btn" title="Toggle chronological order">Newest first</button>
+        </div>
+      </div>
+
+      <!-- Create / Edit Journal Entry Composer -->
+      <form class="inline-composer" id="memory-form" hidden>
+        <input type="hidden" id="memory-edit-id" value="">
+        <div class="composer-header">
+          <span class="spread-label" id="memory-form-heading">NEW JOURNAL ENTRY</span>
+        </div>
+        <div class="composer-grid">
+          <label class="field">
+            <span>Title</span>
+            <input type="text" id="memory-title-input" placeholder="e.g. Late night walk by the bay" maxlength="80" required>
+          </label>
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="memory-date-input" required>
+          </label>
+          <label class="field">
+            <span>Location</span>
+            <input type="text" id="memory-location-input" placeholder="e.g. Manila · On Call" maxlength="60">
+          </label>
+          <label class="field">
+            <span>Album</span>
+            <input type="text" id="memory-album-input" list="album-suggestions" placeholder="e.g. Firsts, Dates, Everyday" maxlength="36">
+            <datalist id="album-suggestions">
+              <option value="Firsts"></option>
+              <option value="Dates"></option>
+              <option value="Everyday"></option>
+              <option value="Trips"></option>
+            </datalist>
+          </label>
+          <label class="field field-wide">
+            <span>Associated Song</span>
+            <input type="text" id="memory-song-input" placeholder="e.g. Sailor Song — Gigi Perez" maxlength="80">
+          </label>
+          <label class="field field-wide">
+            <span>Personal Description</span>
+            <textarea id="memory-desc-input" rows="3" placeholder="Write what happened, how it felt, or what you want to remember…" maxlength="1200" required></textarea>
+          </label>
+          <label class="field">
+            <span>Handwritten Caption (optional)</span>
+            <input type="text" id="memory-caption-input" placeholder="e.g. still my favorite night" maxlength="90">
+          </label>
+          <label class="field">
+            <span>Photographs &amp; Videos (multiple)</span>
+            <input type="file" id="memory-file-input" accept="image/*,video/*" multiple>
+          </label>
+        </div>
+        <div class="composer-media-preview" id="composer-media-preview"></div>
+        <div class="composer-actions">
+          <button type="button" class="btn-link" id="cancel-memory-btn">Cancel</button>
+          <button type="submit" class="btn-editorial" id="save-memory-btn">Save Entry</button>
+        </div>
+      </form>
+
+      <div class="journal-entries" id="journal-entries"></div>
+    </section>
+
+    <!-- 04. OUR SOUNDTRACK — MUSIC -->
+    <section class="section" id="music">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="chapter-label">04 — OUR SOUNDTRACK</p>
+          <h2>The soundtrack of <em>us</em></h2>
+          <p class="section-sub">Songs, dedications, shared playlists, and a queue we keep together.</p>
+        </div>
+        <div class="soundtrack-head-actions">
+          <button type="button" class="btn-link" id="spotify-connect-btn">Connect Spotify</button>
+          <label class="btn-link" for="audio-file-input">Load MP3</label>
+          <input type="file" id="audio-file-input" accept="audio/*" hidden>
+          <button type="button" class="btn-editorial" id="add-song-btn">+ Add Song</button>
+        </div>
+      </div>
+
+      <!-- Spotify OAuth PKCE & Search Panel -->
+      <div class="inline-composer" id="spotify-panel" hidden>
+        <div class="composer-header soundtrack-bar-head">
+          <span class="spread-label" id="spotify-auth-status">SPOTIFY WEB API (PKCE OAUTH)</span>
+          <button type="button" class="btn-link" id="spotify-disconnect-btn" hidden>Disconnect</button>
+        </div>
+        <div id="spotify-setup-box">
+          <p class="section-sub">Enter your Spotify App Client ID (PKCE OAuth — no client secret is stored or exposed). Leave blank to use manual Spotify URLs instead.</p>
+          <div class="composer-grid" style="margin-top: 12px;">
+            <label class="field">
+              <span>Spotify Client ID</span>
+              <input type="text" id="spotify-client-id-input" placeholder="Paste your Spotify Client ID…">
+            </label>
+            <div class="field" style="justify-content: flex-end;">
+              <button type="button" class="btn-editorial" id="spotify-oauth-btn">Authorize with Spotify</button>
+            </div>
+          </div>
+        </div>
+        <div id="spotify-search-box" hidden>
+          <div class="composer-grid">
+            <label class="field field-wide">
+              <span>Search Spotify Tracks, Artists, or Albums</span>
+              <div class="search-row">
+                <input type="search" id="spotify-search-input" placeholder="Search Spotify…">
+                <button type="button" class="btn-editorial" id="spotify-search-btn">Search</button>
+              </div>
+            </label>
+          </div>
+          <div class="spotify-results" id="spotify-results"></div>
+        </div>
+      </div>
+
+      <!-- Add / Edit Song Composer -->
+      <form class="inline-composer" id="song-form" hidden>
+        <input type="hidden" id="song-edit-id" value="">
+        <div class="composer-header">
+          <span class="spread-label" id="song-form-heading">ADD A SONG TO OUR SOUNDTRACK</span>
+        </div>
+        <div class="composer-grid">
+          <label class="field field-wide">
+            <span>Spotify or YouTube URL (optional — auto-fills details when available)</span>
+            <div class="search-row">
+              <input type="url" id="song-url-input" placeholder="https://open.spotify.com/track/... or https://youtu.be/...">
+              <button type="button" class="btn-link" id="song-fetch-url-btn">Fetch Info</button>
+            </div>
+          </label>
+          <label class="field">
+            <span>Song Title</span>
+            <input type="text" id="song-title-input" placeholder="e.g. Sailor Song" maxlength="90" required>
+          </label>
+          <label class="field">
+            <span>Artist</span>
+            <input type="text" id="song-artist-input" placeholder="e.g. Gigi Perez" maxlength="90" required>
+          </label>
+          <label class="field">
+            <span>Album (optional)</span>
+            <input type="text" id="song-album-input" placeholder="Album name" maxlength="90">
+          </label>
+          <label class="field">
+            <span>Playlist</span>
+            <input type="text" id="song-playlist-input" list="playlist-suggestions" placeholder="e.g. Late Night Calls" maxlength="40">
+            <datalist id="playlist-suggestions"></datalist>
+          </label>
+          <label class="field">
+            <span>Dedication Preset</span>
+            <select id="song-dedication-preset">
+              <option value="">Choose a note or write your own…</option>
+              <option value="This reminds me of you.">This reminds me of you.</option>
+              <option value="I want us to listen to this together.">I want us to listen to this together.</option>
+              <option value="This was the song I thought about when I missed you.">This was the song I thought about when I missed you.</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Associate with a Memory (optional)</span>
+            <select id="song-memory-select">
+              <option value="">None</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span>Personal Dedication</span>
+            <input type="text" id="song-dedication-input" placeholder="A short handwritten note for this song…" maxlength="140">
+          </label>
+          <label class="field field-wide">
+            <span>Why this song means something to us</span>
+            <textarea id="song-story-input" rows="2" placeholder="Write the memory or feeling behind this track…" maxlength="500"></textarea>
+          </label>
+        </div>
+        <div class="composer-actions">
+          <button type="button" class="btn-link" id="cancel-song-btn">Cancel</button>
+          <button type="submit" class="btn-editorial">Save Song</button>
+        </div>
+      </form>
+
+      <!-- Listening Room + Shared Queue -->
+      <div class="music-layout">
+        <div class="vinyl-panel">
+          <div class="spotify-meta" id="spotify-meta">
+            <img id="spotify-art" src="" alt="Album cover">
+            <div class="spotify-meta-text">
+              <div class="spotify-meta-label" id="player-mode-label">AUDIO PLAYBACK</div>
+              <div class="spotify-meta-title" id="spotify-title">—</div>
+              <div class="spotify-meta-artist" id="spotify-artist">—</div>
+            </div>
+          </div>
+
+          <div class="spotify-embed-wrap" id="spotify-embed-wrap"></div>
+          <div class="yt-embed-wrap" id="yt-embed-wrap" hidden></div>
+
+          <div class="viz" id="viz" aria-hidden="true"></div>
+
+          <div class="lyrics-column-inline">
+            <div class="playlist-label">LYRICS &amp; LINER NOTES</div>
+            <div class="lyrics-panel" id="lyrics-panel">
+              <div class="lyrics-inner" id="lyrics-inner">
+                <div class="lyrics-status">loading…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D. Shared Music Queue -->
+        <div class="queue-panel">
+          <div class="queue-head">
+            <span class="lyrics-header">OUR SHARED QUEUE</span>
+            <span class="queue-sync-note">Synced in real time</span>
+          </div>
+          <div class="queue-list" id="queue-upcoming"></div>
+
+          <div class="queue-history-wrap">
+            <div class="queue-head" style="margin-top: 20px;">
+              <span class="lyrics-header">PREVIOUSLY PLAYED</span>
+              <button type="button" class="btn-link" id="clear-history-btn">Clear</button>
+            </div>
+            <div class="queue-list queue-history" id="queue-history"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playlists & Song Collection -->
+      <div class="collection-section">
+        <div class="journal-toolbar">
+          <div class="album-pills" id="playlist-pills" role="tablist" aria-label="Filter by playlist"></div>
+          <button type="button" class="btn-link" id="add-playlist-btn">+ New Playlist</button>
+        </div>
+        <div class="soundtrack-grid" id="soundtrack-grid"></div>
+      </div>
+    </section>
+
+    <!-- 05. LETTERS — LETTERS TO YOU -->
+    <section class="section" id="letters">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="chapter-label">05 — LETTERS TO YOU</p>
+          <h2>Correspondence &amp; <em>keepsakes</em></h2>
+          <p class="section-sub">Sealed envelopes, scheduled notes, and letters kept for the moments you need them most.</p>
+        </div>
+        <div class="letters-head-actions">
+          <span class="spread-label" id="letters-signed-in-as">Signed in as Profile 1</span>
+          <button type="button" class="btn-editorial" id="add-letter-btn">+ Write a Letter</button>
+        </div>
+      </div>
+
+      <!-- Write / Edit Letter Composer -->
+      <form class="inline-composer" id="letter-form" hidden>
+        <input type="hidden" id="letter-edit-id" value="">
+        <div class="composer-header">
+          <span class="spread-label" id="letter-form-heading">NEW LETTER</span>
+        </div>
+        <div class="composer-grid">
+          <label class="field">
+            <span>To</span>
+            <select id="letter-to-select">
+              <option value="2">Profile 2</option>
+              <option value="1">Profile 1</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Handwritten Envelope Label</span>
+            <input type="text" id="letter-label-input" placeholder="e.g. for your quiet mornings" maxlength="60" required>
+          </label>
+          <label class="field">
+            <span>Deliver / Unlock Date (optional)</span>
+            <input type="date" id="letter-schedule-input">
+          </label>
+          <label class="field">
+            <span>“Open When…” Category (optional)</span>
+            <select id="letter-openwhen-select">
+              <option value="">Regular Letter (Inbox)</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span>Your Letter</span>
+            <textarea id="letter-body-input" rows="5" placeholder="Write from the heart…" maxlength="2500" required></textarea>
+          </label>
+        </div>
+        <div class="composer-actions">
+          <button type="button" class="btn-link" id="cancel-letter-btn">Cancel</button>
+          <button type="button" class="btn-editorial btn-secondary" id="save-draft-btn">Save Draft</button>
+          <button type="submit" class="btn-editorial">Send Letter</button>
+        </div>
+      </form>
+
+      <!-- Filter Tabs -->
+      <div class="letters-toolbar">
+        <div class="album-pills" id="letters-tabs" role="tablist">
+          <button type="button" class="album-pill active" data-tab="inbox">Received</button>
+          <button type="button" class="album-pill" data-tab="unread">Unread <span id="unread-badge"></span></button>
+          <button type="button" class="album-pill" data-tab="scheduled">Scheduled</button>
+          <button type="button" class="album-pill" data-tab="drafts">Drafts</button>
+          <button type="button" class="album-pill" data-tab="sent">Sent</button>
+        </div>
+      </div>
+
+      <div class="letters-grid" id="letters-grid"></div>
+
+      <!-- OPEN WHEN... Shelf -->
+      <div class="open-when-section">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="chapter-label">KEEPSAKE ENVELOPES</p>
+            <h3 class="open-when-heading">Open <em>When…</em></h3>
+            <p class="section-sub">Envelopes sealed for specific moments. Click any prompt to open or write one.</p>
+          </div>
+          <button type="button" class="btn-link" id="add-openwhen-btn">+ Custom Category</button>
+        </div>
+        <form class="inline-composer" id="openwhen-form" hidden>
+          <div class="composer-grid">
+            <label class="field field-wide">
+              <span>New “Open When…” Prompt</span>
+              <input type="text" id="openwhen-custom-input" placeholder="e.g. Open when it rains outside." maxlength="80" required>
+            </label>
+          </div>
+          <div class="composer-actions">
+            <button type="button" class="btn-link" id="cancel-openwhen-btn">Cancel</button>
+            <button type="submit" class="btn-editorial">Add Category</button>
+          </div>
+        </form>
+        <div class="open-when-grid" id="open-when-grid"></div>
+      </div>
+    </section>
+
+    <!-- 06. LITTLE THINGS — DAILY CONNECTION -->
+    <section class="section" id="little-things">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="chapter-label">06 — LITTLE THINGS · DAILY CONNECTION</p>
+          <h2>Everyday <em>rituals</em></h2>
+          <p class="section-sub">Small daily check-ins, little reminders, and shared plans kept between both of us.</p>
+        </div>
+        <span class="spread-label" id="lt-signed-in-as">Contributing as Profile 1</span>
+      </div>
+
+      <!-- Today's Little Reminder -->
+      <div class="reminder-banner">
+        <div class="reminder-head">
+          <span class="spread-label">TODAY’S LITTLE REMINDER</span>
+          <button type="button" class="text-action" id="edit-reminder-btn">Edit reminder</button>
+        </div>
+        <p class="reminder-text" id="reminder-text">“Drink water, take a breath, and remember you are deeply loved today.”</p>
+        <p class="reminder-by handwritten" id="reminder-by">— from us</p>
+        <form class="daily-edit-form" id="reminder-form" hidden>
+          <textarea id="reminder-input" rows="2" maxlength="220" placeholder="Leave a gentle reminder for today…"></textarea>
+          <div class="daily-edit-actions">
+            <button type="button" class="btn-link" id="cancel-reminder-btn">Cancel</button>
+            <button type="submit" class="btn-editorial">Save Reminder</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- One Thing I Love About You Today + Mood Check-Ins -->
+      <div class="lt-two-col">
+        <div class="lt-block">
+          <div class="lt-block-head">
+            <span class="spread-label">ONE THING I LOVE ABOUT YOU TODAY</span>
+          </div>
+          <form class="lt-inline-form" id="love-today-form">
+            <input type="text" id="love-today-input" placeholder="Write one thing you love about them today…" maxlength="160" required>
+            <button type="submit" class="btn-editorial">Add</button>
+          </form>
+          <div class="lt-entries" id="love-today-list"></div>
+        </div>
+
+        <div class="lt-block">
+          <div class="lt-block-head">
+            <span class="spread-label">MOOD CHECK-INS</span>
+          </div>
+          <div class="mood-pills" id="mood-pills">
+            <button type="button" class="album-pill" data-mood="Peaceful">Peaceful</button>
+            <button type="button" class="album-pill" data-mood="Missing you">Missing you</button>
+            <button type="button" class="album-pill" data-mood="Grateful">Grateful</button>
+            <button type="button" class="album-pill" data-mood="Sleepy">Sleepy</button>
+            <button type="button" class="album-pill" data-mood="Excited">Excited</button>
+            <button type="button" class="album-pill" data-mood="Need a hug">Need a hug</button>
+          </div>
+          <form class="lt-inline-form" id="mood-note-form" style="margin-top: 12px;">
+            <input type="text" id="mood-note-input" placeholder="Optional note on how you're feeling…" maxlength="120">
+            <button type="submit" class="btn-editorial">Check In</button>
+          </form>
+          <div class="mood-status-grid" id="mood-status-grid"></div>
+        </div>
+      </div>
+
+      <!-- Daily Question + Random Love Note Jar -->
+      <div class="lt-two-col" style="margin-top: 28px;">
+        <div class="lt-block">
+          <div class="lt-block-head">
+            <span class="spread-label">DAILY QUESTION</span>
+            <button type="button" class="text-action" id="next-question-btn">Next question</button>
+          </div>
+          <p class="daily-question-text" id="daily-question-text"></p>
+          <form class="lt-inline-form" id="question-answer-form">
+            <input type="text" id="question-answer-input" placeholder="Write your answer…" maxlength="200" required>
+            <button type="submit" class="btn-editorial">Answer</button>
+          </form>
+          <div class="lt-entries" id="question-answers-list"></div>
+        </div>
+
+        <div class="lt-block">
+          <div class="lt-block-head">
+            <span class="spread-label">RANDOM LOVE NOTE JAR</span>
+            <button type="button" class="text-action" id="draw-lovenote-btn">Draw a note</button>
+          </div>
+          <blockquote class="jar-note" id="jar-note-display">“Click ‘Draw a note’ whenever you want a little surprise.”</blockquote>
+          <form class="lt-inline-form" id="jar-add-form">
+            <input type="text" id="jar-add-input" placeholder="Drop a new love note into the jar…" maxlength="180" required>
+            <button type="submit" class="btn-editorial">Drop In</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Reasons Why We Love Each Other + Date Ideas & Shared Bucket List -->
+      <div class="lt-three-col" style="margin-top: 28px;">
+        <div class="lt-block">
+          <div class="lt-block-head">
+            <span class="spread-label">REASONS WE LOVE EACH OTHER</span>
+          </div>
+          <form class="lt-inline-form" id="reason-form">
+            <input type="text" id="reason-input" placeholder="Add a reason…" maxlength="140" required>
+            <button type="submit" class="btn-editorial">Add</button>
+          </form>
+          <ul class="lt-checklist" id="reasons-list"></ul>
+        </div>
+
+        <div class="lt-block">
+          <div class="lt-block-head">
+            <span class="spread-label">DATE IDEAS</span>
+          </div>
+          <form class="lt-inline-form" id="dateidea-form">
+            <input type="text" id="dateidea-input" placeholder="Add a date idea…" maxlength="140" required>
+            <button type="submit" class="btn-editorial">Add</button>
+          </form>
+          <ul class="lt-checklist" id="dateideas-list"></ul>
+        </div>
+
+        <div class="lt-block">
+          <div class="lt-block-head">
+            <span class="spread-label">SHARED BUCKET LIST</span>
+          </div>
+          <form class="lt-inline-form" id="bucket-form">
+            <input type="text" id="bucket-input" placeholder="Add a dream or goal…" maxlength="140" required>
+            <button type="submit" class="btn-editorial">Add</button>
+          </form>
+          <ul class="lt-checklist" id="bucket-list"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer">Our Little Universe — Made with love.</footer>
+
+  <!-- Realistic Open Letter Envelope Modal -->
+  <div class="envelope-modal" id="envelope-modal" aria-hidden="true" role="dialog" aria-label="Open letter">
+    <button type="button" class="lightbox-close" id="env-close" aria-label="Close">&times;</button>
+    <div class="envelope-stage" id="envelope-stage">
+      <div class="envelope" id="envelope-box">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="envelope-front-info">
+            <span class="envelope-from" id="env-from">From</span>
+            <p class="envelope-label handwritten" id="env-label">for you</p>
+            <button type="button" class="wax-seal" id="env-open-btn" title="Open envelope">
+              <span>OPEN</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <article class="revealed-letter" id="revealed-letter">
+        <div class="revealed-head">
+          <span class="spread-label" id="rev-date"></span>
+          <span class="revealed-badge" id="rev-status"></span>
+        </div>
+        <p class="revealed-prompt handwritten" id="rev-prompt" hidden></p>
+        <div class="revealed-body" id="rev-body"></div>
+        <div class="revealed-foot">
+          <span class="handwritten revealed-sign" id="rev-sign"></span>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <button type="button" class="btn-link" id="rev-return-btn">Fold &amp; Close</button>
+            <button type="button" class="btn-editorial" id="rev-mark-read">Mark as Read</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Journal Page-Turn Transition Overlay -->
+  <div class="journal-turn-overlay" id="journal-turn-overlay" aria-hidden="true">
+    <div class="journal-turn-book">
+      <div class="journal-turn-base">
+        <p class="chapter-label">CHAPTER I · OUR STORY</p>
+        <p class="journal-turn-quote">“Pages kept between two people.”</p>
+      </div>
+      <div class="journal-turn-leaf">
+        <div class="journal-turn-front">
+          <span class="chapter-label" style="color:var(--rose);">SAFE SPACE</span>
+          <p class="journal-turn-cover-title">Our Little Universe</p>
+        </div>
+        <div class="journal-turn-back"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photograph Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photograph viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">&lsaquo;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption class="lightbox-caption">
+        <span class="handwritten" id="lightbox-text"></span>
+        <span class="lightbox-meta" id="lightbox-meta"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">&rsaquo;</button>
+  </div>
+
+  <!-- Persistent Compact Music Player -->
+  <aside class="compact-player" id="compact-player" aria-label="Music player">
+    <div class="cp-left">
+      <img id="cp-art" src="" alt="">
+      <div class="cp-meta">
+        <div class="cp-mode" id="cp-mode">Audio Playback</div>
+        <div class="cp-title" id="cp-title">Sailor Song</div>
+        <div class="cp-artist" id="cp-artist">Gigi Perez</div>
+      </div>
+    </div>
+
+    <div class="cp-controls" id="cp-controls">
+      <div class="cp-buttons">
+        <button type="button" class="cp-btn" id="cp-prev" title="Previous">&lsaquo;</button>
+        <button type="button" class="cp-btn cp-play" id="cp-play" title="Play / Pause">&#9654;</button>
+        <button type="button" class="cp-btn" id="cp-next" title="Next">&rsaquo;</button>
+      </div>
+      <div class="cp-progress-wrap" id="cp-progress-wrap">
+        <span class="cp-time" id="cp-cur">0:00</span>
+        <div class="cp-bar" id="cp-bar"><div class="cp-bar-fill" id="cp-bar-fill"></div></div>
+        <span class="cp-time" id="cp-dur">0:00</span>
+      </div>
+    </div>
+
+    <div class="cp-right">
+      <label class="cp-vol-wrap" id="cp-vol-wrap" title="Volume">
+        <span>Vol</span>
+        <input type="range" id="cp-volume" min="0" max="1" step="0.02" value="0.1">
+      </label>
+      <a href="#music" class="cp-ext" id="cp-ext-link" target="_blank" rel="noopener" hidden>Open Externally &nearr;</a>
+      <a href="#music" class="cp-jump">Queue</a>
+    </div>
+  </aside>
+
+  <!-- Account Authentication & Personal Settings Modal -->
+  <div class="envelope-modal" id="account-modal" aria-hidden="true" role="dialog" aria-label="Account and settings">
+    <button type="button" class="lightbox-close" id="acc-close" aria-label="Close">&times;</button>
+    <div class="account-dialog">
+      <div class="account-tabs">
+        <button type="button" class="album-pill active" id="acc-tab-switch">Switch Account</button>
+        <button type="button" class="album-pill" id="acc-tab-settings">Personal Settings &amp; Security</button>
+      </div>
+
+      <!-- Switch / Authenticate Pane -->
+      <div id="acc-pane-switch">
+        <p class="spread-label">SELECT AN ACCOUNT TO SIGN IN</p>
+        <div class="account-cards-row" id="account-cards-row"></div>
+        <form class="inline-composer" id="acc-passcode-form" hidden style="margin-top: 18px; margin-bottom: 0;">
+          <input type="hidden" id="acc-target-slot" value="">
+          <p class="spread-label" id="acc-passcode-prompt">ENTER PASSCODE</p>
+          <div class="search-row" style="margin-top: 10px;">
+            <input type="password" id="acc-passcode-input" placeholder="Passcode…" required>
+            <button type="submit" class="btn-editorial">Unlock</button>
+          </div>
+          <p class="lyrics-status" id="acc-passcode-error" style="margin-top: 8px; color: #9e4756;" hidden></p>
+        </form>
+      </div>
+
+      <!-- Personal Settings & Security Pane -->
+      <form id="acc-settings-form" hidden>
+        <div class="composer-grid">
+          <label class="field">
+            <span>Display Name</span>
+            <input type="text" id="set-name-input" maxlength="40" required>
+          </label>
+          <label class="field">
+            <span>Profile Photograph</span>
+            <input type="file" id="set-avatar-input" accept="image/*">
+          </label>
+          <label class="field field-wide">
+            <span>Personal Note / Bio</span>
+            <input type="text" id="set-bio-input" placeholder="A short personal note…" maxlength="120">
+          </label>
+          <label class="field field-wide">
+            <span>Set or Change Account Passcode (SHA-256 protected)</span>
+            <input type="password" id="set-passcode-input" placeholder="Leave blank to keep current passcode" minlength="4">
+          </label>
+        </div>
+        <div class="composer-actions">
+          <button type="button" class="btn-link" id="acc-remove-pass-btn">Remove Passcode</button>
+          <button type="submit" class="btn-editorial">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#home" data-nav="home" class="active">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#memories" data-nav="memories">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>
+      <span>Memories</span>
+    </a>
+    <a href="#letters" data-nav="letters">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
+      <span>Letters</span>
+    </a>
+    <a href="#music" data-nav="music">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg>
+      <span>Music</span>
+    </a>
+    <a href="#story" data-nav="story">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Story</span>
+    </a>
+    <a href="#little-things" data-nav="little-things">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+      <span>Little</span>
+    </a>
+  </nav>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="env.js" onerror="void 0"></script>
+  <script src="app.js"></script>
+</body>
+</html>

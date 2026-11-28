@@ -25,6 +25,9 @@ const CONFIG = {
   AUTO_FETCH_LYRICS: true,
   AUTO_FETCH_METADATA: true,
 
+  // Private Safe Space Journal Discord OAuth login URL
+  JOURNAL_LOGIN_URL: "/api/auth/login",
+
   // Optional override: paste [mm:ss.xx] LRC lines here to use instead of LRCLIB.
   LRC_TEXT: ``
 };
@@ -44,10 +47,16 @@ function syncPageTitleAndSubtitle() {
   const heroEl = document.getElementById("hero-title");
   const enterTitleEl = document.getElementById("enter-title");
   const footerEl = document.getElementById("site-footer");
+  const enterUniverseEl = document.getElementById("enter-universe-link");
   if (eyebrowEl) eyebrowEl.textContent = CONFIG.EYEBROW;
   if (heroEl) heroEl.textContent = CONFIG.HERO_TITLE;
   if (enterTitleEl) enterTitleEl.textContent = CONFIG.HERO_TITLE;
   if (footerEl) footerEl.textContent = CONFIG.FOOTER_TEXT;
+  if (enterUniverseEl && CONFIG.JOURNAL_LOGIN_URL) enterUniverseEl.href = CONFIG.JOURNAL_LOGIN_URL;
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get("denied") === "1" && subtitleEl) {
+    subtitleEl.textContent = "This little universe is private.";
+  }
   syncPageTitleAndSubtitle();
 })();
 
@@ -226,7 +235,7 @@ async function pollAll() {
 
 pollAll();
 setInterval(() => {
-  pollAll().catch(() => {});
+  pollAll().catch(() => { });
 }, CONFIG.POLL_MS);
 
 /* Real-time layer via Lanyard WebSocket (polling remains active as fallback) */
