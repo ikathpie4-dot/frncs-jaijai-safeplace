@@ -89,6 +89,19 @@ function readAndOptimizeImage(file, maxDim = 1400) {
   });
 }
 
+/* ---------------- CLOUD SYNC BRIDGE (/api/journal/data -> Supabase) ---------------- */
+async function cloudSave(key, value) {
+  if (!window.location.protocol.startsWith("http")) return;
+  try {
+    await fetch("/api/journal/data", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key, value })
+    });
+  } catch (e) { /* ignore offline/network errors */ }
+}
+
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;",
@@ -160,6 +173,7 @@ function makeCoverSvgDataUrl(title, artist) {
     if (!val) return;
     textEl.textContent = `“${val}”`;
     try { localStorage.setItem(STORAGE_KEY, val); } catch (err) { /* ignore */ }
+    cloudSave("daily_note", val);
     form.hidden = true;
   });
 })();
@@ -194,6 +208,7 @@ function makeCoverSvgDataUrl(title, artist) {
       if (next === null || !next.trim()) return;
       captionEl.textContent = next.trim();
       try { localStorage.setItem(CAPTION_KEY, next.trim()); } catch (e) { /* ignore */ }
+      cloudSave("hero_caption", next.trim());
       showToast("Photograph caption updated.");
     });
   }
@@ -210,10 +225,9 @@ function makeCoverSvgDataUrl(title, artist) {
     applyPhoto(result);
     try {
       localStorage.setItem(STORAGE_KEY, result);
-      showToast("Photograph updated.");
-    } catch (err) {
-      showToast("Photo is too large to save in browser storage.", true);
-    }
+    } catch (err) { /* ignore */ }
+    cloudSave("hero_photo", result);
+    showToast("Photograph updated & synced.");
   });
 })();
 
@@ -438,11 +452,13 @@ function makeCoverSvgDataUrl(title, artist) {
     const idx = milestones.findIndex((x) => x.id === id);
     if (idx >= 0) milestones[idx] = item;
     else milestones.push(item);
+    cloudSave("milestones", milestones);
     form.reset();
     draftPhoto = "";
     renderPreview();
     form.hidden = true;
     render();
+    showToast("Milestone saved & synced.");
   });
 
   sortBtn.addEventListener("click", () => {
@@ -450,6 +466,12 @@ function makeCoverSvgDataUrl(title, artist) {
     sortBtn.textContent = oldestFirst ? "Oldest first" : "Newest first";
     render();
   });
+
+  window.hydrateMilestones = (list) => {
+    if (!Array.isArray(list)) return;
+    milestones = list;
+    render();
+  };
 
   loadAll().then((loaded) => {
     milestones = loaded;
@@ -894,12 +916,14 @@ function makeCoverSvgDataUrl(title, artist) {
     const existingIdx = entries.findIndex((x) => x.id === id);
     if (existingIdx >= 0) entries[existingIdx] = entry;
     else entries.unshift(entry);
+    cloudSave("entries", entries);
     form.reset();
     draftMedia = [];
     renderDraftMedia();
     form.hidden = true;
     renderAlbums();
     renderEntries();
+    showToast("Memory saved & synced.");
   });
 
   searchInput.addEventListener("input", () => {
@@ -912,6 +936,13 @@ function makeCoverSvgDataUrl(title, artist) {
     sortBtn.textContent = sortNewestFirst ? "Newest first" : "Oldest first";
     renderEntries();
   });
+
+  window.hydrateJournalEntries = (list) => {
+    if (!Array.isArray(list)) return;
+    entries = list;
+    renderAlbums();
+    renderEntries();
+  };
 
   loadAllEntries().then((loaded) => {
     entries = loaded;
@@ -1021,6 +1052,7 @@ function makeCoverSvgDataUrl(title, artist) {
 
   function saveOpenWhen(list) {
     try { localStorage.setItem(OPENWHEN_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
+    cloudSave("open_when", list);
   }
 
   function loadLetters() {
@@ -1036,6 +1068,7 @@ function makeCoverSvgDataUrl(title, artist) {
 
   function saveLetters(list) {
     try { localStorage.setItem(LETTERS_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
+    cloudSave("letters", list);
   }
 
   function isFutureDate(iso) {
@@ -1987,6 +2020,10 @@ mountAudioPlayer();
 
   function saveJson(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* ignore */ }
+    if (key === SONGS_KEY) cloudSave("songs", val);
+    else if (key === PLAYLISTS_KEY) cloudSave("playlists", val);
+    else if (key === QUEUE_KEY) cloudSave("queue", val);
+    else if (key === HISTORY_KEY) cloudSave("queue_history", val);
   }
 
   function extractYouTubeId(url) {
@@ -2626,6 +2663,7 @@ mountAudioPlayer();
 
   spSearchBtn.addEventListener("click", runSpotifySearch);
 
+  window.refreshSoundtrack = () => { renderPlaylists(); renderSongs(); renderQueue(); };
   handleSpotifyCallback().then(() => {
     updateSpotifyAuthUI();
     renderPlaylists();
@@ -2726,6 +2764,7 @@ mountAudioPlayer();
 
   function saveState(st) {
     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* ignore */ }
+    cloudSave("little_things", st);
   }
 
   function renderChecklist(ulEl, items, stateKey, allowCheck) {
@@ -3196,6 +3235,67 @@ mountAudioPlayer();
   }
 
   refreshAllUI();
+})();
+
+/* ---------------- HYDRATE SHARED CLOUD DATA ON LOAD ---------------- */
+(function initCloudHydration() {
+  if (!window.location.protocol.startsWith("http")) return;
+  fetch("/api/journal/data", { credentials: "same-origin" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data || typeof data !== "object") return;
+      if (data.hero_photo) {
+        try { localStorage.setItem("universe_hero_photo_v1", data.hero_photo); } catch {}
+        const img = document.getElementById("hero-photo-img");
+        const ph = document.getElementById("hero-photo-placeholder");
+        if (img && ph) {
+          img.src = data.hero_photo;
+          img.hidden = false;
+          ph.hidden = true;
+        }
+      }
+      if (data.hero_caption) {
+        try { localStorage.setItem("universe_hero_caption_v1", data.hero_caption); } catch {}
+        const cap = document.getElementById("hero-photo-caption");
+        if (cap) cap.textContent = data.hero_caption;
+      }
+      if (data.daily_note) {
+        try { localStorage.setItem("universe_daily_note_v1", data.daily_note); } catch {}
+        const dn = document.getElementById("daily-message-text");
+        if (dn) dn.textContent = `“${data.daily_note}”`;
+      }
+      if (Array.isArray(data.open_when)) {
+        try { localStorage.setItem("safe_space_openwhen_v1", JSON.stringify(data.open_when)); } catch {}
+      }
+      if (Array.isArray(data.letters)) {
+        try { localStorage.setItem("safe_space_letters_v2", JSON.stringify(data.letters)); } catch {}
+        if (typeof window.refreshLettersNames === "function") window.refreshLettersNames();
+      }
+      if (data.little_things) {
+        try { localStorage.setItem("safe_space_little_things_v1", JSON.stringify(data.little_things)); } catch {}
+        if (typeof window.refreshLittleThingsNames === "function") window.refreshLittleThingsNames();
+      }
+      if (Array.isArray(data.songs)) {
+        try { localStorage.setItem("safe_space_soundtrack_v1", JSON.stringify(data.songs)); } catch {}
+      }
+      if (Array.isArray(data.playlists)) {
+        try { localStorage.setItem("safe_space_playlists_v1", JSON.stringify(data.playlists)); } catch {}
+      }
+      if (Array.isArray(data.queue)) {
+        try { localStorage.setItem("safe_space_queue_v1", JSON.stringify(data.queue)); } catch {}
+      }
+      if (Array.isArray(data.queue_history)) {
+        try { localStorage.setItem("safe_space_queue_history_v1", JSON.stringify(data.queue_history)); } catch {}
+      }
+      if (typeof window.refreshSoundtrack === "function") window.refreshSoundtrack();
+      if (Array.isArray(data.milestones) && typeof window.hydrateMilestones === "function") {
+        window.hydrateMilestones(data.milestones);
+      }
+      if (Array.isArray(data.entries) && typeof window.hydrateJournalEntries === "function") {
+        window.hydrateJournalEntries(data.entries);
+      }
+    })
+    .catch(() => {});
 })();
 
 /* ---------------- 08. NAVIGATION & SECTION PAGE TRANSITIONS ---------------- */

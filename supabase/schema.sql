@@ -361,3 +361,13 @@ create policy "journal_media_owner_delete" on storage.objects
     and owner = auth.uid()
   );
 
+-- Lightweight shared key-value sync table for Discord-authenticated Safe Space
+create table if not exists public.shared_journal_kv (
+  key text primary key,
+  value jsonb not null,
+  updated_by text,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.shared_journal_kv enable row level security;
+
