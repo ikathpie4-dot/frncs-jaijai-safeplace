@@ -49,6 +49,46 @@ function showToast(message, isError = false) {
   setTimeout(() => el.remove(), 3200);
 }
 
+function readAndOptimizeImage(file, maxDim = 1400) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const rawUrl = String(reader.result || "");
+      if (!file.type.startsWith("image/")) {
+        resolve(rawUrl);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        try {
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", 0.86));
+        } catch (err) {
+          resolve(rawUrl);
+        }
+      };
+      img.onerror = () => resolve(rawUrl);
+      img.src = rawUrl;
+    };
+    reader.onerror = () => resolve("");
+    reader.readAsDataURL(file);
+  });
+}
+
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;",
@@ -158,21 +198,22 @@ function makeCoverSvgDataUrl(title, artist) {
     });
   }
 
-  input.addEventListener("change", (e) => {
+  input.addEventListener("change", async (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = String(reader.result || "");
-      applyPhoto(result);
-      try {
-        localStorage.setItem(STORAGE_KEY, result);
-        showToast("Photograph updated.");
-      } catch (err) {
-        showToast("Photo is too large to save in browser storage.", true);
-      }
-    };
-    reader.readAsDataURL(file);
+    const result = await readAndOptimizeImage(file, 1400);
+    input.value = "";
+    if (!result) {
+      showToast("Could not read that image.", true);
+      return;
+    }
+    applyPhoto(result);
+    try {
+      localStorage.setItem(STORAGE_KEY, result);
+      showToast("Photograph updated.");
+    } catch (err) {
+      showToast("Photo is too large to save in browser storage.", true);
+    }
   });
 })();
 
